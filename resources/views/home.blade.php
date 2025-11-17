@@ -60,41 +60,23 @@
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                Variety
-                            </th>
-                            <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                Price (MYR/kg)
-                            </th>
-                            <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                24h
-                            </th>
-                            <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                7d
-                            </th>
-                            <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                30d
-                            </th>
-                            <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                Stalls
-                            </th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Variety</th>
+                            <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Price (MYR/kg)</th>
+                            <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">24h</th>
+                            <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">7d</th>
+                            <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">30d</th>
+                            <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Stalls</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
                         @forelse($varieties as $data)
                             <tr class="hover:bg-gray-50 transition-colors">
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="flex items-center">
-                                        <div>
-                                            <div class="text-sm font-medium text-gray-900">
-                                                {{ $data['variety']->name }}
-                                            </div>
-                                            @if($data['variety']->chinese_name)
-                                                <div class="text-sm text-gray-500">
-                                                    {{ $data['variety']->chinese_name }}
-                                                </div>
-                                            @endif
-                                        </div>
+                                    <div>
+                                        <div class="text-sm font-medium text-gray-900">{{ $data['variety']->name }}</div>
+                                        @if($data['variety']->chinese_name)
+                                            <div class="text-sm text-gray-500">{{ $data['variety']->chinese_name }}</div>
+                                        @endif
                                     </div>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-right">
@@ -109,16 +91,7 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-right">
                                     @if($data['change_24h'] != 0)
                                         <span class="inline-flex items-center text-sm font-medium {{ $data['change_24h'] > 0 ? 'text-green-600' : 'text-red-600' }}">
-                                            @if($data['change_24h'] > 0)
-                                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
-                                                </svg>
-                                            @else
-                                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                                                </svg>
-                                            @endif
-                                            {{ abs($data['change_24h']) }}%
+                                            {{ $data['change_24h'] > 0 ? '+' : '' }}{{ $data['change_24h'] }}%
                                         </span>
                                     @else
                                         <span class="text-gray-400 text-sm">-</span>
@@ -127,16 +100,7 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-right">
                                     @if($data['change_7d'] != 0)
                                         <span class="inline-flex items-center text-sm font-medium {{ $data['change_7d'] > 0 ? 'text-green-600' : 'text-red-600' }}">
-                                            @if($data['change_7d'] > 0)
-                                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
-                                                </svg>
-                                            @else
-                                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                                                </svg>
-                                            @endif
-                                            {{ abs($data['change_7d']) }}%
+                                            {{ $data['change_7d'] > 0 ? '+' : '' }}{{ $data['change_7d'] }}%
                                         </span>
                                     @else
                                         <span class="text-gray-400 text-sm">-</span>
@@ -145,24 +109,13 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-right">
                                     @if($data['change_30d'] != 0)
                                         <span class="inline-flex items-center text-sm font-medium {{ $data['change_30d'] > 0 ? 'text-green-600' : 'text-red-600' }}">
-                                            @if($data['change_30d'] > 0)
-                                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
-                                                </svg>
-                                            @else
-                                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                                                </svg>
-                                            @endif
-                                            {{ abs($data['change_30d']) }}%
+                                            {{ $data['change_30d'] > 0 ? '+' : '' }}{{ $data['change_30d'] }}%
                                         </span>
                                     @else
                                         <span class="text-gray-400 text-sm">-</span>
                                     @endif
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-900">
-                                    {{ $data['available_stalls'] }}
-                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-900">{{ $data['available_stalls'] }}</td>
                             </tr>
                         @empty
                             <tr>
@@ -194,29 +147,14 @@
                                         <span class="text-gray-400">N/A</span>
                                     @endif
                                 </div>
-                                <div class="text-xs text-gray-500">per kg</div>
                             </div>
                         </div>
                         <div class="flex justify-between text-sm mt-3">
                             <div>
                                 <span class="text-gray-500">24h:</span>
-                                @if($data['change_24h'] != 0)
-                                    <span class="font-medium {{ $data['change_24h'] > 0 ? 'text-green-600' : 'text-red-600' }}">
-                                        {{ $data['change_24h'] > 0 ? '+' : '' }}{{ $data['change_24h'] }}%
-                                    </span>
-                                @else
-                                    <span class="text-gray-400">-</span>
-                                @endif
-                            </div>
-                            <div>
-                                <span class="text-gray-500">7d:</span>
-                                @if($data['change_7d'] != 0)
-                                    <span class="font-medium {{ $data['change_7d'] > 0 ? 'text-green-600' : 'text-red-600' }}">
-                                        {{ $data['change_7d'] > 0 ? '+' : '' }}{{ $data['change_7d'] }}%
-                                    </span>
-                                @else
-                                    <span class="text-gray-400">-</span>
-                                @endif
+                                <span class="font-medium {{ $data['change_24h'] > 0 ? 'text-green-600' : ($data['change_24h'] < 0 ? 'text-red-600' : 'text-gray-400') }}">
+                                    {{ $data['change_24h'] != 0 ? ($data['change_24h'] > 0 ? '+' : '') . $data['change_24h'] . '%' : '-' }}
+                                </span>
                             </div>
                             <div>
                                 <span class="text-gray-500">Stalls:</span>
@@ -225,14 +163,11 @@
                         </div>
                     </div>
                 @empty
-                    <div class="p-12 text-center text-gray-500">
-                        No durian varieties found. Please seed the database.
-                    </div>
+                    <div class="p-12 text-center text-gray-500">No durian varieties found.</div>
                 @endforelse
             </div>
         </div>
 
-        <!-- Call to Action -->
         <div class="mt-8 text-center">
             <p class="text-gray-600 mb-4">Want to contribute to the community?</p>
             <a href="{{ route('prices.create') }}" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-accent-600 hover:bg-accent-700">

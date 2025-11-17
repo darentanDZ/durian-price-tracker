@@ -16,13 +16,21 @@ DurianHub is a community-driven web platform that enables durian enthusiasts to 
 - ✅ Controllers for stalls, prices, and dashboard
 - ✅ Authorization policies for stalls
 - ✅ Routes configuration
+- ✅ Complete frontend views (home, stalls, prices)
+- ✅ CoinMarketCap-style price dashboard with 24h/7d/30d changes
+- ✅ Stall browsing with search and filters
+- ✅ Price submission form with reputation rewards
+- ✅ User registration with username field
+- ✅ Responsive navigation with DurianHub branding
+- ✅ Mobile-responsive layouts
 
-### Next Steps (Views & Frontend)
+### Next Steps (Phase 2)
 
-- Create Blade templates for dashboard, stalls, and price entries
-- Implement shadcn/ui-style components
-- Add search and filter functionality to views
-- Build responsive layouts
+- Add image upload functionality for stalls and price proofs
+- Implement Leaflet.js map integration for stall locations
+- Create review submission and display functionality
+- Add Chart.js for price trend visualizations
+- Build admin dashboard for content moderation
 
 ## 🚀 Technology Stack
 
@@ -191,10 +199,10 @@ See `tailwind.config.js` for the complete color scale.
 
 ## 🐛 Known Issues
 
-- Views are not yet created (Phase 1 foundation only)
-- Database migrations require MySQL/PostgreSQL or SQLite setup
-- Image upload functionality not yet implemented
+- Database migrations require MySQL/PostgreSQL or SQLite setup before first run
+- Image upload functionality not yet implemented (Phase 2)
 - Map integration pending (Phase 2)
+- Review system views not yet created (Phase 2)
 
 ## 📄 License
 
@@ -202,7 +210,7 @@ This project is open-sourced software licensed under the MIT license.
 
 ---
 
-**Version:** 1.0.0-alpha
-**Last Updated:** November 16, 2025
+**Version:** 1.0.0-mvp
+**Last Updated:** November 17, 2025
 
 For questions or support, please open an issue on GitHub.
