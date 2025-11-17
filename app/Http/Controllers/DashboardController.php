@@ -63,6 +63,6 @@ class DashboardController extends Controller
             'total_entries' => PriceEntry::count(),
         ];
 
-        return view('dashboard', compact('varieties', 'stats'));
+        return view('home', compact('varieties', 'stats'));
     }
 }
