@@ -89,7 +89,7 @@ class StallController extends Controller
             ->groupBy('variety_id');
 
         // Calculate average rating
-        $averageRating = $stall->reviews()->avg('rating') ?? 0;
+        $averageRating = round($stall->reviews()->avg('rating') ?? 0, 1);
         $totalReviews = $stall->reviews()->count();
 
         return view('stalls.show', compact('stall', 'recentPrices', 'averageRating', 'totalReviews'));

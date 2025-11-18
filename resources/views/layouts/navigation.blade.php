@@ -9,7 +9,8 @@
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('home')" :active="request()->routeIs('home')">{{ __('Home') }}</x-nav-link>
                     <x-nav-link :href="route('stalls.index')" :active="request()->routeIs('stalls.*')">{{ __('Browse Stalls') }}</x-nav-link>
-                    <x-nav-link :href="route('prices.create')" :active="request()->routeIs('prices.*')">{{ __('Report Price') }}</x-nav-link>
+                    <x-nav-link :href="route('prices.index')" :active="request()->routeIs('prices.index') || request()->routeIs('prices.show')">{{ __('Browse Prices') }}</x-nav-link>
+                    <x-nav-link :href="route('prices.create')" :active="request()->routeIs('prices.create')">{{ __('Report Price') }}</x-nav-link>
                 </div>
             </div>
 
@@ -56,7 +57,8 @@
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('home')" :active="request()->routeIs('home')">{{ __('Home') }}</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('stalls.index')" :active="request()->routeIs('stalls.*')">{{ __('Browse Stalls') }}</x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('prices.create')" :active="request()->routeIs('prices.*')">{{ __('Report Price') }}</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('prices.index')" :active="request()->routeIs('prices.index') || request()->routeIs('prices.show')">{{ __('Browse Prices') }}</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('prices.create')" :active="request()->routeIs('prices.create')">{{ __('Report Price') }}</x-responsive-nav-link>
         </div>
 
         @auth

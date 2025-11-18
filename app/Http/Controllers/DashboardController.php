@@ -24,6 +24,11 @@ class DashboardController extends Controller
                     ->where('reported_at', '>=', now()->subDay())
                     ->avg('price_per_kg');
 
+                // Calculate price from 24 hours ago
+                $price24hAgo = $variety->priceEntries()
+                    ->whereBetween('reported_at', [now()->subDays(2), now()->subDays(1)])
+                    ->avg('price_per_kg');
+
                 // Calculate 7-day average
                 $price7dAgo = $variety->priceEntries()
                     ->whereBetween('reported_at', [now()->subDays(8), now()->subDays(7)])
@@ -35,7 +40,7 @@ class DashboardController extends Controller
                     ->avg('price_per_kg');
 
                 // Calculate percentage changes
-                $change24h = $price7dAgo ? (($currentPrice - $price7dAgo) / $price7dAgo * 100) : 0;
+                $change24h = $price24hAgo ? (($currentPrice - $price24hAgo) / $price24hAgo * 100) : 0;
                 $change7d = $price7dAgo ? (($currentPrice - $price7dAgo) / $price7dAgo * 100) : 0;
                 $change30d = $price30dAgo ? (($currentPrice - $price30dAgo) / $price30dAgo * 100) : 0;
 
