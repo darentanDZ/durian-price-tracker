@@ -80,11 +80,89 @@
                     @endif
                 </div>
 
-                <div class="mt-6">
+                <div class="mt-6 flex space-x-3">
                     @auth
                         <a href="{{ route('prices.create', ['stall_id' => $stall->id]) }}" class="inline-flex items-center px-4 py-2 bg-primary-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-primary-700">Report Price</a>
+                        <a href="{{ route('reviews.create', ['stall_id' => $stall->id]) }}" class="inline-flex items-center px-4 py-2 bg-accent-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-accent-700">Write Review</a>
                     @endauth
                 </div>
+            </div>
+
+            <!-- Reviews Section -->
+            <div class="mt-6 bg-white rounded-lg shadow overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900">Community Reviews ({{ $totalReviews }})</h3>
+                </div>
+
+                @if($stall->reviews->count() > 0)
+                    <div class="divide-y divide-gray-200">
+                        @foreach($stall->reviews->take(5) as $review)
+                            <div class="p-6">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div>
+                                        <div class="flex items-center mb-1">
+                                            <span class="text-lg font-bold text-primary-600">{{ $review->rating }}</span>
+                                            <span class="text-yellow-400 ml-1">⭐</span>
+                                        </div>
+                                        <p class="text-sm text-gray-500">By {{ $review->user->username }} • {{ $review->created_at->diffForHumans() }}</p>
+                                    </div>
+                                </div>
+
+                                <!-- Detailed Ratings -->
+                                @if($review->quality_rating || $review->price_rating || $review->service_rating || $review->cleanliness_rating)
+                                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-3 text-xs">
+                                        @if($review->quality_rating)
+                                            <div><span class="text-gray-600">Quality:</span> <span class="font-semibold">{{ $review->quality_rating }}/5</span></div>
+                                        @endif
+                                        @if($review->price_rating)
+                                            <div><span class="text-gray-600">Price:</span> <span class="font-semibold">{{ $review->price_rating }}/5</span></div>
+                                        @endif
+                                        @if($review->service_rating)
+                                            <div><span class="text-gray-600">Service:</span> <span class="font-semibold">{{ $review->service_rating }}/5</span></div>
+                                        @endif
+                                        @if($review->cleanliness_rating)
+                                            <div><span class="text-gray-600">Cleanliness:</span> <span class="font-semibold">{{ $review->cleanliness_rating }}/5</span></div>
+                                        @endif
+                                    </div>
+                                @endif
+
+                                <p class="text-gray-700">{{ $review->review_text }}</p>
+
+                                @auth
+                                    <div class="mt-3">
+                                        <form method="POST" action="{{ route('reviews.helpful', $review) }}" class="inline">
+                                            @csrf
+                                            <button type="submit" class="text-sm text-gray-600 hover:text-primary-600">
+                                                👍 Helpful ({{ $review->helpful_count }})
+                                            </button>
+                                        </form>
+                                    </div>
+                                @else
+                                    <div class="mt-3 text-sm text-gray-500">
+                                        👍 {{ $review->helpful_count }}
+                                    </div>
+                                @endauth
+                            </div>
+                        @endforeach
+                    </div>
+
+                    @if($stall->reviews->count() > 5)
+                        <div class="px-6 py-4 bg-gray-50 text-center">
+                            <a href="{{ route('reviews.index', ['stall' => $stall->id]) }}" class="text-primary-600 hover:text-primary-800 font-medium">
+                                View all {{ $totalReviews }} reviews →
+                            </a>
+                        </div>
+                    @endif
+                @else
+                    <div class="p-12 text-center">
+                        <p class="text-gray-500 mb-4">No reviews yet. Be the first to review this stall!</p>
+                        @auth
+                            <a href="{{ route('reviews.create', ['stall_id' => $stall->id]) }}" class="inline-flex items-center px-4 py-2 bg-primary-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-primary-700">
+                                Write the First Review
+                            </a>
+                        @endauth
+                    </div>
+                @endif
             </div>
         </div>
     </div>

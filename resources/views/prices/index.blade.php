@@ -14,7 +14,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <!-- Filters -->
             <div class="bg-white rounded-lg shadow p-6 mb-6">
-                <form method="GET" action="{{ route('prices.index') }}" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <form method="GET" action="{{ route('prices.index') }}" class="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div>
                         <label for="variety" class="block text-sm font-medium text-gray-700">Filter by Variety</label>
                         <select id="variety" name="variety" class="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm">
@@ -39,6 +39,16 @@
                         </select>
                     </div>
 
+                    <div>
+                        <label for="price_type" class="block text-sm font-medium text-gray-700">Filter by Type</label>
+                        <select id="price_type" name="price_type" class="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm">
+                            <option value="">All Types</option>
+                            <option value="official" {{ request('price_type') == 'official' ? 'selected' : '' }}>Official Prices</option>
+                            <option value="verified_seller" {{ request('price_type') == 'verified_seller' ? 'selected' : '' }}>Verified Sellers</option>
+                            <option value="crowdsourced" {{ request('price_type') == 'crowdsourced' ? 'selected' : '' }}>Community</option>
+                        </select>
+                    </div>
+
                     <div class="flex items-end">
                         <button type="submit" class="w-full px-4 py-2 bg-gray-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
                             Apply Filters
@@ -58,6 +68,7 @@
                                     <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stall</th>
                                     <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Price/kg</th>
                                     <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Price/fruit</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
                                     <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Reported By</th>
                                     <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
                                 </tr>
@@ -88,6 +99,23 @@
                                                 RM {{ number_format($price->price_per_fruit, 2) }}
                                             @else
                                                 <span class="text-gray-400">-</span>
+                                            @endif
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            @if(isset($price->price_type))
+                                                @if($price->price_type === 'official')
+                                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                                        Official
+                                                    </span>
+                                                @elseif($price->price_type === 'verified_seller')
+                                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                        Verified Seller
+                                                    </span>
+                                                @else
+                                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                                        Community
+                                                    </span>
+                                                @endif
                                             @endif
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">

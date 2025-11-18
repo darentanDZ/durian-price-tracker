@@ -17,6 +17,8 @@ class Stall extends Model
         'slug',
         'description',
         'address',
+        'state',
+        'city',
         'latitude',
         'longitude',
         'operating_hours',
