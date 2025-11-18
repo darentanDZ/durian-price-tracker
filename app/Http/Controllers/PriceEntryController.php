@@ -33,6 +33,11 @@ class PriceEntryController extends Controller
             $query->where('stall_id', $request->stall);
         }
 
+        // Filter by price type
+        if ($request->filled('price_type')) {
+            $query->where('price_type', $request->price_type);
+        }
+
         $prices = $query->paginate(20);
         $varieties = DurianVariety::all();
         $stalls = Stall::where('status', 'active')->get();
@@ -75,6 +80,22 @@ class PriceEntryController extends Controller
 
         $validated['user_id'] = Auth::id();
         $validated['reported_at'] = now();
+
+        // Determine price type and source type based on user role
+        $user = Auth::user();
+        if ($user->isAdmin()) {
+            $validated['price_type'] = 'official';
+            $validated['source_type'] = 'admin';
+        } elseif ($user->isVerifiedSeller()) {
+            $validated['price_type'] = 'verified_seller';
+            $validated['source_type'] = 'seller';
+        } elseif ($user->isSeller()) {
+            $validated['price_type'] = 'crowdsourced';
+            $validated['source_type'] = 'seller';
+        } else {
+            $validated['price_type'] = 'crowdsourced';
+            $validated['source_type'] = 'customer';
+        }
 
         $priceEntry = PriceEntry::create($validated);
 

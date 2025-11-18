@@ -94,4 +94,20 @@ class User extends Authenticatable
     {
         return $this->role === 'moderator' || $this->isAdmin();
     }
+
+    /**
+     * Check if user is a verified seller.
+     */
+    public function isVerifiedSeller(): bool
+    {
+        return $this->role === 'seller' && $this->is_verified;
+    }
+
+    /**
+     * Check if user is a seller (verified or not).
+     */
+    public function isSeller(): bool
+    {
+        return $this->role === 'seller';
+    }
 }
